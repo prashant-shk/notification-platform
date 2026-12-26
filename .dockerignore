@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+tests
+.git
+.env*
+*.log
+.opencode
+Dockerfile
+compose.yaml

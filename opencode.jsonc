@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "planner",
+  "agent": {
+    "planner": {
+      "mode": "primary",
+      "permission": {
+        "edit": "deny",
+        "write": "deny"
+      }
+    },
+    "coder": {
+      "mode": "subagent",
+      "permission": {
+        "edit": "allow",
+        "write": "allow"
+      }
+    },
+    "scribe": {
+      "mode": "subagent",
+      "permission": {
+        "edit": "allow",
+        "write": "allow"
+      }
+    }
+  }
+}
