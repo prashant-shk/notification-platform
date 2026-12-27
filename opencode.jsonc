@@ -15,13 +15,6 @@
         "edit": "allow",
         "write": "allow"
       }
-    },
-    "scribe": {
-      "mode": "subagent",
-      "permission": {
-        "edit": "allow",
-        "write": "allow"
-      }
     }
   }
 }

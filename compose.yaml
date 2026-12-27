@@ -2,6 +2,10 @@ x-app: &app
   build: .
   environment:
     DATABASE_URL: postgres://app:devpassword@postgres:5432/notifications
+    AUTH_DATABASE_URL: postgres://app:devpassword@postgres:5432/notifications
+    TEMPLATE_DATABASE_URL: postgres://app:devpassword@postgres:5432/notifications
+    NOTIFICATION_DATABASE_URL: postgres://app:devpassword@postgres:5432/notifications
+    PREF_DATABASE_URL: postgres://app:devpassword@postgres:5432/notifications
     REDIS_URL: redis://redis:6379
     KAFKA_BROKERS: kafka:9092
   depends_on:
@@ -25,6 +29,10 @@ services:
   email-worker:
     <<: *app
     command: ["node", "dist/worker.js"]
+
+  pref-worker:
+    <<: *app
+    command: ["node", "dist/kafka/workers/userPrefSvc/userPrefConsumer.js"]
 
   postgres:
     image: postgres:17-alpine
