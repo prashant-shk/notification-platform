@@ -6,5 +6,3 @@ tests
 .env*
 *.log
 .opencode
-Dockerfile
-compose.yaml
