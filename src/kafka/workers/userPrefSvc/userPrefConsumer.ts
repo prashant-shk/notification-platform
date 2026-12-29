@@ -103,13 +103,8 @@ async function run(): Promise<void> {
 
 async function shutdown(signal: string): Promise<void> {
   console.log(`Received ${signal}, shutting down pref-consumer...`);
-  await Promise.allSettled([
-    consumer.disconnect(),
-    retryConsumer.disconnect(),
-    producer.disconnect(),
-    pool.end(),
-    redis.quit(),
-  ]);
+  await Promise.allSettled([consumer.disconnect(),retryConsumer.disconnect()]);
+  await Promise.allSettled([producer.disconnect(),pool.end(),redis.quit()]);
   process.exit(0);
 }
 
