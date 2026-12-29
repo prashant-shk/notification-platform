@@ -30,7 +30,7 @@ function createMessageHandler(activeConsumer: Consumer) {
     const rawValue = message.value;
     if (!rawValue) return;
 
-    // REPLACES pause/throw. Main topic has no header, so it never waits
+    // Main topic has no header, so it never waits
     const due = Number(message.headers?.["x-retry-after"]?.toString() ?? 0);
     while (Date.now() < due) {
       await new Promise<void>((resolve) =>
